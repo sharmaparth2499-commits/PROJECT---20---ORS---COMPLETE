@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Title</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ"
+          crossorigin="anonymous">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f5f6fa;
+            color: #191a20;
+            font-family: "Inter", "Segoe UI", sans-serif;
+        }
+
+        .profile-page {
+            padding: 18px 16px 24px;
+        }
+
+        .profile-card {
+            background: #fff;
+            border: 1px solid #e7e8ed;
+            border-radius: 16px;
+            box-shadow: 0 16px 45px rgb(20 25 40 / 8%);
+            margin: 0 auto;
+            max-width: 900px;
+            padding: 24px 32px;
+        }
+
+        .profile-title {
+            color: #151720;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.6px;
+            margin: 0 0 5px;
+            text-align: center;
+        }
+
+        .profile-subtitle {
+            color: #737783;
+            font-size: 13px;
+            margin: 0 0 14px;
+            text-align: center;
+        }
+
+        .profile-message {
+            border: 1px solid;
+            border-radius: 9px;
+            font-size: 13px;
+            line-height: 1.4;
+            margin: 0 0 12px;
+            padding: 8px 12px;
+        }
+
+        .profile-message h3 {
+            font-size: 13px;
+            font-weight: 500;
+            line-height: 1.4;
+            margin: 0;
+        }
+
+        .profile-message-error {
+            background-color: #fff5f5;
+            border-color: #f1c2c2;
+            color: #c62828;
+        }
+
+        .profile-message-error h3 {
+            color: #c62828;
+        }
+
+        .profile-message-success {
+            background-color: #f1fbf4;
+            border-color: #b8e0c2;
+            color: #198754;
+        }
+
+        .profile-message-success h3 {
+            color: #198754;
+        }
+
+        .profile-form-grid {
+            display: grid;
+            gap: 8px 18px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .profile-field {
+            min-width: 0;
+        }
+
+        .profile-field label {
+            color: #252832;
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .profile-field input[type="text"],
+        .profile-field input[type="date"],
+        .profile-field select {
+            background-color: #fff;
+            border: 1px solid #dfe1e7;
+            border-radius: 8px;
+            color: #252832;
+            font-family: inherit;
+            font-size: 13px;
+            height: 40px;
+            padding: 7px 11px;
+            width: 100%;
+        }
+
+        .profile-field input[readonly] {
+            background-color: #f3f4f7;
+            color: #6f727b;
+        }
+
+        .profile-field input:focus,
+        .profile-field select:focus {
+            border-color: #8580d8;
+            box-shadow: 0 0 0 3px rgb(103 95 200 / 14%);
+            outline: 0;
+        }
+
+        .profile-field-error {
+            color: #dc3545;
+            display: block;
+            font-size: 11px;
+            line-height: 1.2;
+            margin-top: 3px;
+        }
+
+        .profile-actions {
+            align-items: center;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            grid-column: 1 / -1;
+            margin-top: 4px;
+        }
+
+        .profile-submit {
+            background-color: #111319;
+            border: 1px solid #111319;
+            border-radius: 8px;
+            color: #fff;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            min-height: 40px;
+            padding: 8px 20px;
+        }
+
+        .profile-submit:hover {
+            background-color: #292c35;
+        }
+
+        .profile-change-password {
+            color: #5148a8;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .profile-change-password:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 650px) {
+            .profile-page {
+                padding: 16px 12px 24px;
+            }
+
+            .profile-card {
+                padding: 22px 20px;
+            }
+
+            .profile-form-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .profile-title {
+                font-size: 25px;
+            }
+
+            .profile-actions {
+                grid-column: 1;
+            }
+        }
+
+        @media (max-height: 850px) and (min-width: 651px) {
+            .profile-page {
+                padding-top: 12px;
+                padding-bottom: 12px;
+            }
+
+            .profile-card {
+                padding: 18px 28px;
+            }
+
+            .profile-subtitle {
+                margin-bottom: 10px;
+            }
+
+            .profile-form-grid {
+                gap: 6px 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+{% include 'header.html' %}
+
+<main class="profile-page">
+    <section class="profile-card">
+
+        <h1 class="profile-title">MY PROFILE</h1>
+        <p class="profile-subtitle">View and update your profile details.</p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <input type="hidden" name="id" value="{{ form.id }}">
+
+            {% if form.message %}
+                {% if form.error %}
+                    <div class="profile-message profile-message-error" role="alert">
+                        <h3>{{ form.message }}</h3>
+                    </div>
+                {% else %}
+                    <div class="profile-message profile-message-success" role="alert">
+                        <h3>{{ form.message }}</h3>
+                    </div>
+                {% endif %}
+            {% endif %}
+
+            <div class="profile-form-grid">
+                <div class="profile-field">
+                    <label for="firstName">First Name:</label>
+                    <input type="text"
+                           id="firstName"
+                           name="firstName"
+                           value="{{ form.first_name }}">
+                    <span class="profile-field-error">{{ form.input_error.first_name }}</span>
+                </div>
+
+                <div class="profile-field">
+                    <label for="lastName">Last Name:</label>
+                    <input type="text"
+                           id="lastName"
+                           name="lastName"
+                           value="{{ form.last_name }}">
+                    <span class="profile-field-error">{{ form.input_error.last_name }}</span>
+                </div>
+
+                <div class="profile-field">
+                    <label for="loginId">Login ID:</label>
+                    <input type="text"
+                           id="loginId"
+                           name="loginId"
+                           value="{{ form.login_id }}"
+                           readonly>
+                    <span class="profile-field-error">{{ form.input_error.login_id }}</span>
+                </div>
+
+                <div class="profile-field">
+                    <label for="dob">DOB:</label>
+                    <input type="date"
+                           id="dob"
+                           name="dob"
+                           value="{{ form.dob }}">
+                    <span class="profile-field-error">{{ form.input_error.dob }}</span>
+                </div>
+
+                <div class="profile-field">
+                    <label for="address">Address:</label>
+                    <input type="text"
+                           id="address"
+                           name="address"
+                           value="{{ form.address }}">
+                    <span class="profile-field-error">{{ form.input_error.address }}</span>
+                </div>
+
+                <div class="profile-field">
+                    <label>Gender:</label>
+                    {{ preload_data.gender_select|safe }}
+                    <span class="profile-field-error">{{ form.input_error.gender }}</span>
+                </div>
+
+                <div class="profile-field">
+                    <label>Role:</label>
+                    {{ preload_data.role_select|safe }}
+                    <span class="profile-field-error">{{ form.input_error.role_id }}</span>
+                </div>
+
+                <div class="profile-actions">
+                    <input class="profile-submit"
+                           type="submit"
+                           name="operation"
+                           value="update">
+                    <a class="profile-change-password"
+                       href="/ors/ChangePassword/">change password</a>
+                </div>
+            </div>
+        </form>
+    </section>
+</main>
+{% include 'footer.html' %}
+</body>
+</html>

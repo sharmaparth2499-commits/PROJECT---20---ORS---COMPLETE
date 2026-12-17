@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ORS</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+        body {
+            background: #f5f6fa;
+            color: #191a20;
+            font-family: "Inter", "Segoe UI", sans-serif;
+        }
+
+        .welcome-page {
+            min-height: calc(100vh - 148px);
+            display: flex;
+            align-items: center;
+            padding: 64px 24px;
+        }
+
+        .welcome-content {
+            width: 100%;
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 72px 64px;
+            overflow: hidden;
+            position: relative;
+            background:
+                radial-gradient(circle at 90% 15%, rgb(116 108 220 / 13%), transparent 28%),
+                linear-gradient(135deg, #fff 0%, #f9f9ff 100%);
+            border: 1px solid #e7e8ed;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgb(20 25 40 / 8%);
+        }
+
+        .welcome-content::after {
+            content: "";
+            position: absolute;
+            width: 290px;
+            height: 290px;
+            right: -90px;
+            bottom: -150px;
+            border: 42px solid rgb(103 95 200 / 7%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .welcome-eyebrow {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 8px 14px;
+            color: #5148a8;
+            background: #f0efff;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+        }
+
+        .welcome-title {
+            max-width: 720px;
+            margin: 0 0 20px;
+            color: #151720;
+            font-size: clamp(38px, 6vw, 64px);
+            font-weight: 800;
+            letter-spacing: -2.5px;
+            line-height: 1.08;
+        }
+
+        .welcome-title span {
+            color: #5148a8;
+        }
+
+        .welcome-description {
+            max-width: 650px;
+            margin: 0 0 32px;
+            color: #6c7180;
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        .welcome-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 54px;
+        }
+
+        .welcome-button {
+            display: inline-flex;
+            min-height: 48px;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 22px;
+            border: 1px solid #111319;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .welcome-button:hover {
+            transform: translateY(-2px);
+        }
+
+        .welcome-button-primary {
+            color: #fff;
+            background: #111319;
+        }
+
+        .welcome-button-primary:hover {
+            color: #fff;
+            background: #292c35;
+        }
+
+        .welcome-button-secondary {
+            color: #252832;
+            background: #fff;
+            border-color: #dfe1e7;
+        }
+
+        .welcome-button-secondary:hover {
+            color: #5148a8;
+            background: #f8f7ff;
+            border-color: #c9c5ef;
+        }
+
+        .welcome-features {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-feature {
+            padding: 18px;
+            background: rgb(255 255 255 / 78%);
+            border: 1px solid #e9eaf0;
+            border-radius: 13px;
+        }
+
+        .welcome-feature h2 {
+            margin: 0 0 6px;
+            color: #252832;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .welcome-feature p {
+            margin: 0;
+            color: #737783;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 700px) {
+            .welcome-page {
+                min-height: auto;
+                padding: 32px 16px;
+            }
+
+            .welcome-content {
+                padding: 42px 26px;
+                border-radius: 18px;
+            }
+
+            .welcome-title {
+                letter-spacing: -1.5px;
+            }
+
+            .welcome-description {
+                font-size: 15px;
+            }
+
+            .welcome-actions {
+                margin-bottom: 36px;
+            }
+
+            .welcome-features {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .welcome-actions {
+                flex-direction: column;
+            }
+
+            .welcome-button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+{% include 'header.html' %}
+
+<main class="welcome-page">
+    <section class="welcome-content">
+        <span class="welcome-eyebrow">ORS · Academic Management</span>
+
+        <h1 class="welcome-title">
+            Welcome to <span>ORS</span>
+        </h1>
+
+        <p class="welcome-description">
+            Keep academic information organized in one place. Manage users,
+            courses, students, and marksheets through a clear, easy-to-use system.
+        </p>
+
+        {% if not request.session.user %}
+            <div class="welcome-actions">
+                <a class="welcome-button welcome-button-primary" href="/ors/Login/">
+                    Get Started
+                </a>
+                <a class="welcome-button welcome-button-secondary" href="/ors/Registration/">
+                    Create an Account
+                </a>
+            </div>
+        {% endif %}
+
+        <div class="welcome-features">
+            <article class="welcome-feature">
+                <h2>Student Records</h2>
+                <p>Keep student details together and easy to find.</p>
+            </article>
+
+            <article class="welcome-feature">
+                <h2>Courses &amp; Subjects</h2>
+                <p>Organize courses and their related subjects.</p>
+            </article>
+
+            <article class="welcome-feature">
+                <h2>Marksheets</h2>
+                <p>Manage academic results in one convenient place.</p>
+            </article>
+        </div>
+    </section>
+</main>
+
+</body>
+</html>

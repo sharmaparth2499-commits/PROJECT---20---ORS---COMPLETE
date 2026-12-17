@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Title</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ"
+          crossorigin="anonymous">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f5f6fa;
+            color: #191a20;
+            font-family: "Inter", "Segoe UI", sans-serif;
+        }
+
+        .faculty-page {
+            padding: 18px 16px 24px;
+        }
+
+        .faculty-card {
+            background: #fff;
+            border: 1px solid #e7e8ed;
+            border-radius: 16px;
+            box-shadow: 0 16px 45px rgb(20 25 40 / 8%);
+            margin: 0 auto;
+            max-width: 960px;
+            padding: 24px 32px;
+        }
+
+        .faculty-title {
+            color: #151720;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.6px;
+            margin: 0 0 5px;
+        }
+
+        .faculty-subtitle {
+            color: #737783;
+            font-size: 13px;
+            margin: 0 0 14px;
+        }
+
+        .faculty-message {
+            border: 1px solid;
+            border-radius: 9px;
+            font-size: 13px;
+            line-height: 1.4;
+            margin: 0 0 12px;
+            padding: 8px 12px;
+        }
+
+        .faculty-message h3 {
+            font-size: 13px;
+            font-weight: 500;
+            line-height: 1.4;
+            margin: 0;
+        }
+
+        .faculty-message-error {
+            background-color: #fff5f5;
+            border-color: #f1c2c2;
+            color: #c62828;
+        }
+
+        .faculty-message-error h3 {
+            color: #c62828;
+        }
+
+        .faculty-message-success {
+            background-color: #f1fbf4;
+            border-color: #b8e0c2;
+            color: #198754;
+        }
+
+        .faculty-message-success h3 {
+            color: #198754;
+        }
+
+        .faculty-form-grid {
+            display: grid;
+            gap: 8px 18px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .faculty-field {
+            min-width: 0;
+        }
+
+        .faculty-field label {
+            color: #252832;
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .faculty-field input[type="text"],
+        .faculty-field input[type="date"],
+        .faculty-field select {
+            background-color: #fff;
+            border: 1px solid #dfe1e7;
+            border-radius: 8px;
+            color: #252832;
+            font-family: inherit;
+            font-size: 13px;
+            height: 40px;
+            padding: 7px 11px;
+            width: 100%;
+        }
+
+        .faculty-field input:focus,
+        .faculty-field select:focus {
+            border-color: #8580d8;
+            box-shadow: 0 0 0 3px rgb(103 95 200 / 14%);
+            outline: 0;
+        }
+
+        .faculty-field-error {
+            color: #dc3545;
+            display: block;
+            font-size: 11px;
+            line-height: 1.2;
+            margin-top: 3px;
+        }
+
+        .faculty-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            grid-column: 1 / -1;
+            margin-top: 4px;
+        }
+
+        .faculty-form-submit,
+        .faculty-form-action-link {
+            align-items: center;
+            border-radius: 8px;
+            display: inline-flex;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            justify-content: center;
+            min-height: 40px;
+            padding: 8px 18px;
+            text-decoration: none;
+        }
+
+        .faculty-form-submit {
+            background-color: #111319;
+            border: 1px solid #111319;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .faculty-form-submit:hover {
+            background-color: #292c35;
+            color: #fff;
+        }
+
+        .faculty-form-action-link {
+            background-color: #fff;
+            border: 1px solid #dfe1e7;
+            color: #343741;
+        }
+
+        .faculty-form-action-link:hover {
+            background-color: #f5f6fa;
+            color: #20222a;
+        }
+
+        @media (max-width: 650px) {
+            .faculty-page {
+                padding: 16px 12px 24px;
+            }
+
+            .faculty-card {
+                padding: 22px 20px;
+            }
+
+            .faculty-form-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .faculty-title {
+                font-size: 25px;
+            }
+
+            .faculty-actions {
+                grid-column: 1;
+            }
+        }
+
+        @media (max-height: 850px) and (min-width: 651px) {
+            .faculty-page {
+                padding-top: 12px;
+                padding-bottom: 12px;
+            }
+
+            .faculty-card {
+                padding: 18px 28px;
+            }
+
+            .faculty-subtitle {
+                margin-bottom: 10px;
+            }
+
+            .faculty-form-grid {
+                gap: 6px 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+{% include 'header.html' %}
+
+<main class="faculty-page">
+    <section class="faculty-card">
+
+        <h1 class="faculty-title">
+            {% if form.id > 0 %}
+                Update Faculty
+            {% else %}
+                Add Faculty
+            {% endif %}
+        </h1>
+
+        <p class="faculty-subtitle">Enter faculty details in the form below.</p>
+
+        <form method="POST" class="faculty-form">
+            {% csrf_token %}
+
+            <input type="hidden" name="id" value="{{ form.id }}">
+
+            {% if form.message %}
+                {% if form.error %}
+                    <div class="faculty-message faculty-message-error" role="alert">
+                        <h3>{{ form.message }}</h3>
+                    </div>
+                {% else %}
+                    <div class="faculty-message faculty-message-success" role="alert">
+                        <h3>{{ form.message }}</h3>
+                    </div>
+                {% endif %}
+            {% endif %}
+
+            <div class="faculty-form-grid">
+                <div class="faculty-field">
+                    <label for="firstName">First Name:</label>
+                    <input type="text"
+                           id="firstName"
+                           name="firstName"
+                           value="{{ form.first_name }}">
+                    <span class="faculty-field-error">{{ form.input_error.first_name }}</span>
+                </div>
+
+                <div class="faculty-field">
+                    <label for="lastName">Last Name:</label>
+                    <input type="text"
+                           id="lastName"
+                           name="lastName"
+                           value="{{ form.last_name }}">
+                    <span class="faculty-field-error">{{ form.input_error.last_name }}</span>
+                </div>
+
+                <div class="faculty-field">
+                    <label for="email">Email:</label>
+                    <input type="text"
+                           id="email"
+                           name="email"
+                           value="{{ form.email }}">
+                    <span class="faculty-field-error">{{ form.input_error.email }}</span>
+                </div>
+
+                <div class="faculty-field">
+                    <label for="password">Password:</label>
+                    <input type="text"
+                           id="password"
+                           name="password"
+                           value="{{ form.password }}">
+                    <span class="faculty-field-error">{{ form.input_error.password }}</span>
+                </div>
+
+                <div class="faculty-field">
+                    <label for="address">Address:</label>
+                    <input type="text"
+                           id="address"
+                           name="address"
+                           value="{{ form.address }}">
+                    <span class="faculty-field-error">{{ form.input_error.address }}</span>
+                </div>
+
+                <div class="faculty-field">
+                    <label>Gender:</label>
+                    {{ preload_data.gender_select|safe }}
+                    <span class="faculty-field-error">{{ form.input_error.gender }}</span>
+                </div>
+
+                <div class="faculty-field">
+                    <label for="dob">DOB:</label>
+                    <input type="date"
+                           id="dob"
+                           name="dob"
+                           value="{{ form.dob }}">
+                    <span class="faculty-field-error">{{ form.input_error.dob }}</span>
+                </div>
+
+                <div class="faculty-field">
+                    <label>College:</label>
+                    {{ preload_data.college_select|safe }}
+                    <span class="faculty-field-error">{{ form.input_error.college_id }}</span>
+                </div>
+
+                <div class="faculty-field">
+                    <label>Subject:</label>
+                    {{ preload_data.subject_select|safe }}
+                    <span class="faculty-field-error">{{ form.input_error.subject_id }}</span>
+                </div>
+
+                <div class="faculty-field">
+                    <label>Course:</label>
+                    {{ preload_data.course_select|safe }}
+                    <span class="faculty-field-error">{{ form.input_error.course_id }}</span>
+                </div>
+
+                <div class="faculty-actions">
+                    {% if form.id > 0 %}
+                        <input class="faculty-form-submit"
+                               type="submit"
+                               name="operation"
+                               value="update">
+                        <a class="faculty-form-action-link"
+                           href="/ors/FacultyList/">list</a>
+                    {% else %}
+                        <input class="faculty-form-submit"
+                               type="submit"
+                               name="operation"
+                               value="save">
+                        <a class="faculty-form-action-link"
+                           href="/ors/Faculty/">reset</a>
+                    {% endif %}
+                </div>
+            </div>
+        </form>
+    </section>
+</main>
+{% include 'footer.html' %}
+</body>
+</html>

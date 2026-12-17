@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Title</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ"
+          crossorigin="anonymous">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f5f6fa;
+            color: #191a20;
+            font-family: "Inter", "Segoe UI", sans-serif;
+        }
+
+        .marksheet-list-page {
+            padding: 24px 20px 36px;
+        }
+
+        .marksheet-list-card {
+            background: #fff;
+            border: 1px solid #e7e8ed;
+            border-radius: 16px;
+            box-shadow: 0 16px 45px rgb(20 25 40 / 8%);
+            margin: 0 auto;
+            max-width: 1350px;
+            padding: 28px 32px;
+        }
+
+        .marksheet-list-title {
+            color: #151720;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.6px;
+            margin: 0 0 20px;
+            text-align: center;
+        }
+
+        .marksheet-search {
+            align-items: end;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 22px;
+        }
+
+        .marksheet-search-field {
+            max-width: 420px;
+            width: 100%;
+        }
+
+        .marksheet-search label {
+            color: #252832;
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .marksheet-search input[type="text"] {
+            background-color: #fff;
+            border: 1px solid #dfe1e7;
+            border-radius: 8px;
+            color: #252832;
+            font-family: inherit;
+            font-size: 13px;
+            height: 40px;
+            padding: 7px 11px;
+            width: 100%;
+        }
+
+        .marksheet-search input[type="text"]:focus {
+            border-color: #8580d8;
+            box-shadow: 0 0 0 3px rgb(103 95 200 / 14%);
+            outline: 0;
+        }
+
+        .marksheet-search-button,
+        .marksheet-page-button {
+            background-color: #111319;
+            border: 1px solid #111319;
+            border-radius: 8px;
+            color: #fff;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            min-height: 40px;
+            padding: 8px 18px;
+        }
+
+        .marksheet-search-button:hover,
+        .marksheet-page-button:hover:not(:disabled) {
+            background-color: #292c35;
+        }
+
+        .marksheet-page-button:disabled {
+            background-color: #e9eaf0;
+            border-color: #e9eaf0;
+            color: #9295a0;
+            cursor: not-allowed;
+        }
+
+        .marksheet-table-wrap {
+            border: 1px solid #e7e8ed;
+            border-radius: 10px;
+            overflow-x: auto;
+        }
+
+        .marksheet-list-table {
+            border-collapse: collapse;
+            margin: 0;
+            min-width: 800px;
+            width: 100%;
+        }
+
+        .marksheet-list-table th {
+            background-color: #f5f6fa;
+            color: #252832;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 12px 10px;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .marksheet-list-table td {
+            border-top: 1px solid #eceef2;
+            color: #454852;
+            font-size: 12px;
+            padding: 11px 10px;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        .marksheet-list-table tbody tr:hover {
+            background-color: #fafbfe;
+        }
+
+        .marksheet-action {
+            border-radius: 6px;
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 6px 10px;
+            text-decoration: none;
+            transition: background-color 0.2s ease;
+        }
+
+        .marksheet-action-edit {
+            background-color: #198754;
+            color: #fff !important;
+        }
+
+        .marksheet-action-edit:hover {
+            background-color: #146c43;
+            color: #fff !important;
+        }
+
+        .marksheet-action-delete {
+            background-color: #dc3545;
+            color: #fff !important;
+        }
+
+        .marksheet-action-delete:hover {
+            background-color: #bb2d3b;
+            color: #fff !important;
+        }
+
+        .marksheet-action-separator {
+            color: #a0a3ac;
+            margin: 0 5px;
+        }
+
+        .marksheet-list-pagination {
+            align-items: center;
+            display: grid;
+            gap: 12px;
+            grid-template-columns: 1fr 1fr 1fr;
+            margin-top: 18px;
+        }
+
+        .marksheet-list-pagination .page-current {
+            color: #343741;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .marksheet-list-pagination .page-next {
+            justify-self: end;
+        }
+
+        @media (max-width: 650px) {
+            .marksheet-list-page {
+                padding: 18px 12px 28px;
+            }
+
+            .marksheet-list-card {
+                padding: 22px 18px;
+            }
+
+            .marksheet-list-title {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+{% include 'header.html' %}
+
+<main class="marksheet-list-page">
+    <section class="marksheet-list-card">
+        <h1 class="marksheet-list-title">Marksheet List</h1>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="marksheet-search">
+                <div class="marksheet-search-field">
+                    <label for="rollNumber">Roll Number:</label>
+                    <input type="text"
+                           id="rollNumber"
+                           name="rollNumber"
+                           placeholder="enter roll number here"
+                           value="{{ form.roll_number }}">
+                </div>
+
+                <input class="marksheet-search-button"
+                       type="submit"
+                       name="operation"
+                       value="search">
+            </div>
+
+            <div class="marksheet-table-wrap">
+                <table class="marksheet-list-table">
+                    <thead>
+                        <tr>
+                            <th>S. No.</th>
+                            <th>Roll Number</th>
+                            <th>Student Name</th>
+                            <th>Physics</th>
+                            <th>Chemistry</th>
+                            <th>Maths</th>
+                            <th>Edit | Delete</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for l in form.list %}
+                            <tr>
+                                <td>{{ form.index|add:forloop.counter }}</td>
+                                <td>{{ l.roll_number }}</td>
+                                <td>{{ l.student_name }}</td>
+                                <td>{{ l.physics }}</td>
+                                <td>{{ l.chemistry }}</td>
+                                <td>{{ l.maths }}</td>
+                                <td>
+                                    <a class="marksheet-action marksheet-action-edit"
+                                       href="/ors/Marksheet/{{ l.id }}/">edit</a>
+                                    <span class="marksheet-action-separator">|</span>
+                                    <a class="marksheet-action marksheet-action-delete"
+                                       href="/ors/MarksheetList/{{ l.id }}/">delete</a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="marksheet-list-pagination">
+                <div>
+                    <input class="marksheet-page-button"
+                           type="submit"
+                           name="operation"
+                           value="previous"
+                           {% if form.disable_previous %}disabled{% endif %}>
+                </div>
+
+                <div class="page-current">
+                    <b>Page : {{ form.page_no }}</b>
+                </div>
+
+                <div class="page-next">
+                    <input class="marksheet-page-button"
+                           type="submit"
+                           name="operation"
+                           value="next"
+                           {% if form.disable_next %}disabled{% endif %}>
+                </div>
+            </div>
+
+            <input type="hidden" name="pageNo" value="{{ form.page_no }} ">
+        </form>
+    </section>
+</main>
+{% include 'footer.html' %}
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ORS Footer</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding-bottom: 52px;
+            font-family: "Inter", "Segoe UI", sans-serif;
+        }
+
+        .ors-footer {
+            position: fixed;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            z-index: 1050;
+            width: 100%;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #0b0d14;
+            box-shadow: 0 -4px 18px rgb(0 0 0 / 12%);
+        }
+
+        .ors-footer a {
+            color: #fff;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            text-decoration: none;
+        }
+
+        .ors-footer a:hover,
+        .ors-footer a:focus {
+            color: #ff4268;
+        }
+
+        .ors-footer-accent {
+            width: 6px;
+            height: 6px;
+            margin-right: 10px;
+            border-radius: 50%;
+            background: linear-gradient(100deg, #f21d47, #d600a9);
+        }
+
+        @media (max-width: 575.98px) {
+            .ors-footer {
+                height: 48px;
+            }
+
+            body {
+                padding-bottom: 48px;
+            }
+
+            .ors-footer a {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<footer class="ors-footer">
+    <span class="ors-footer-accent"></span>
+    <a href="https://www.RaysEdTech.com"
+       target="_blank"
+       rel="noopener noreferrer">
+        www.RaysEdTech.com
+    </a>
+</footer>
+
+</body>
+</html>

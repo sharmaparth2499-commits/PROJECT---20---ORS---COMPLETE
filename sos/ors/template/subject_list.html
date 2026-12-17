@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Title</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ"
+          crossorigin="anonymous">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f5f6fa;
+            color: #191a20;
+            font-family: "Inter", "Segoe UI", sans-serif;
+        }
+
+        .subject-list-page {
+            padding: 24px 20px 36px;
+        }
+
+        .subject-list-card {
+            background: #fff;
+            border: 1px solid #e7e8ed;
+            border-radius: 16px;
+            box-shadow: 0 16px 45px rgb(20 25 40 / 8%);
+            margin: 0 auto;
+            max-width: 1300px;
+            padding: 28px 32px;
+        }
+
+        .subject-list-title {
+            color: #151720;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.6px;
+            margin: 0 0 20px;
+            text-align: center;
+        }
+
+        .subject-search {
+            align-items: end;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 22px;
+        }
+
+        .subject-search-field {
+            max-width: 420px;
+            width: 100%;
+        }
+
+        .subject-search label {
+            color: #252832;
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .subject-search input[type="text"] {
+            background-color: #fff;
+            border: 1px solid #dfe1e7;
+            border-radius: 8px;
+            color: #252832;
+            font-family: inherit;
+            font-size: 13px;
+            height: 40px;
+            padding: 7px 11px;
+            width: 100%;
+        }
+
+        .subject-search input[type="text"]:focus {
+            border-color: #8580d8;
+            box-shadow: 0 0 0 3px rgb(103 95 200 / 14%);
+            outline: 0;
+        }
+
+        .subject-search-button,
+        .subject-page-button {
+            background-color: #111319;
+            border: 1px solid #111319;
+            border-radius: 8px;
+            color: #fff;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            min-height: 40px;
+            padding: 8px 18px;
+        }
+
+        .subject-search-button:hover,
+        .subject-page-button:hover:not(:disabled) {
+            background-color: #292c35;
+        }
+
+        .subject-page-button:disabled {
+            background-color: #e9eaf0;
+            border-color: #e9eaf0;
+            color: #9295a0;
+            cursor: not-allowed;
+        }
+
+        .subject-table-wrap {
+            border: 1px solid #e7e8ed;
+            border-radius: 10px;
+            overflow-x: auto;
+        }
+
+        .subject-list-table {
+            border-collapse: collapse;
+            margin: 0;
+            min-width: 750px;
+            width: 100%;
+        }
+
+        .subject-list-table th {
+            background-color: #f5f6fa;
+            color: #252832;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 12px 10px;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .subject-list-table td {
+            border-top: 1px solid #eceef2;
+            color: #454852;
+            font-size: 12px;
+            padding: 11px 10px;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        .subject-list-table tbody tr:hover {
+            background-color: #fafbfe;
+        }
+
+        .subject-action {
+            border-radius: 6px;
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 6px 10px;
+            text-decoration: none;
+            transition: background-color 0.2s ease;
+        }
+
+        .subject-action-edit {
+            background-color: #198754;
+            color: #fff !important;
+        }
+
+        .subject-action-edit:hover {
+            background-color: #146c43;
+            color: #fff !important;
+        }
+
+        .subject-action-delete {
+            background-color: #dc3545;
+            color: #fff !important;
+        }
+
+        .subject-action-delete:hover {
+            background-color: #bb2d3b;
+            color: #fff !important;
+        }
+
+        .subject-action-separator {
+            color: #a0a3ac;
+            margin: 0 5px;
+        }
+
+        .subject-list-pagination {
+            align-items: center;
+            display: grid;
+            gap: 12px;
+            grid-template-columns: 1fr 1fr 1fr;
+            margin-top: 18px;
+        }
+
+        .subject-list-pagination .page-current {
+            color: #343741;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .subject-list-pagination .page-next {
+            justify-self: end;
+        }
+
+        @media (max-width: 650px) {
+            .subject-list-page {
+                padding: 18px 12px 28px;
+            }
+
+            .subject-list-card {
+                padding: 22px 18px;
+            }
+
+            .subject-list-title {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+{% include 'header.html' %}
+
+<main class="subject-list-page">
+    <section class="subject-list-card">
+        <h1 class="subject-list-title">Subject List</h1>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="subject-search">
+                <div class="subject-search-field">
+                    <label for="name">Name:</label>
+                    <input type="text"
+                           id="name"
+                           name="name"
+                           placeholder="enter name here"
+                           value="{{ form.name }}">
+                </div>
+
+                <input class="subject-search-button"
+                       type="submit"
+                       name="operation"
+                       value="search">
+            </div>
+
+            <div class="subject-table-wrap">
+                <table class="subject-list-table">
+                    <thead>
+                        <tr>
+                            <th>S. No.</th>
+                            <th>Name</th>
+                            <th>Description</th>
+                            <th>Course</th>
+                            <th>Edit | Delete</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for l in form.list %}
+                            <tr>
+                                <td>{{ form.index|add:forloop.counter }}</td>
+                                <td>{{ l.name }}</td>
+                                <td>{{ l.description }}</td>
+                                <td>{{ l.course_name }}</td>
+                                <td>
+                                    <a class="subject-action subject-action-edit"
+                                       href="/ors/Subject/{{ l.id }}/">edit</a>
+                                    <span class="subject-action-separator">|</span>
+                                    <a class="subject-action subject-action-delete"
+                                       href="/ors/SubjectList/{{ l.id }}/">delete</a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="subject-list-pagination">
+                <div>
+                    <input class="subject-page-button"
+                           type="submit"
+                           name="operation"
+                           value="previous"
+                           {% if form.disable_previous %}disabled{% endif %}>
+                </div>
+
+                <div class="page-current">
+                    <b>Page : {{ form.page_no }}</b>
+                </div>
+
+                <div class="page-next">
+                    <input class="subject-page-button"
+                           type="submit"
+                           name="operation"
+                           value="next"
+                           {% if form.disable_next %}disabled{% endif %}>
+                </div>
+            </div>
+
+            <input type="hidden" name="pageNo" value="{{ form.page_no }} ">
+        </form>
+    </section>
+</main>
+{% include 'footer.html' %}
+</body>
+</html>

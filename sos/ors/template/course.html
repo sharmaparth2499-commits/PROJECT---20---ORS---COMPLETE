@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Title</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ"
+          crossorigin="anonymous">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f5f6fa;
+            color: #191a20;
+            font-family: "Inter", "Segoe UI", sans-serif;
+        }
+
+        .course-page {
+            padding: 18px 16px 24px;
+        }
+
+        .course-card {
+            background: #fff;
+            border: 1px solid #e7e8ed;
+            border-radius: 16px;
+            box-shadow: 0 16px 45px rgb(20 25 40 / 8%);
+            margin: 0 auto;
+            max-width: 760px;
+            padding: 24px 32px;
+        }
+
+        .course-title {
+            color: #151720;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.6px;
+            margin: 0 0 5px;
+        }
+
+        .course-subtitle {
+            color: #737783;
+            font-size: 13px;
+            margin: 0 0 14px;
+        }
+
+        .course-message {
+            border: 1px solid;
+            border-radius: 9px;
+            font-size: 13px;
+            line-height: 1.4;
+            margin: 0 0 12px;
+            padding: 8px 12px;
+        }
+
+        .course-message h3 {
+            font-size: 13px;
+            font-weight: 500;
+            line-height: 1.4;
+            margin: 0;
+        }
+
+        .course-message-error {
+            background-color: #fff5f5;
+            border-color: #f1c2c2;
+            color: #c62828;
+        }
+
+        .course-message-error h3 {
+            color: #c62828;
+        }
+
+        .course-message-success {
+            background-color: #f1fbf4;
+            border-color: #b8e0c2;
+            color: #198754;
+        }
+
+        .course-message-success h3 {
+            color: #198754;
+        }
+
+        .course-form-grid {
+            display: grid;
+            gap: 10px 18px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .course-field {
+            min-width: 0;
+        }
+
+        .course-field label {
+            color: #252832;
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .course-field input[type="text"] {
+            background-color: #fff;
+            border: 1px solid #dfe1e7;
+            border-radius: 8px;
+            color: #252832;
+            font-family: inherit;
+            font-size: 13px;
+            height: 40px;
+            padding: 7px 11px;
+            width: 100%;
+        }
+
+        .course-field input:focus {
+            border-color: #8580d8;
+            box-shadow: 0 0 0 3px rgb(103 95 200 / 14%);
+            outline: 0;
+        }
+
+        .course-field-error {
+            color: #dc3545;
+            display: block;
+            font-size: 11px;
+            line-height: 1.25;
+            margin-top: 3px;
+        }
+
+        .course-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            grid-column: 1 / -1;
+            margin-top: 4px;
+        }
+
+        .course-form-submit,
+        .course-form-action-link {
+            align-items: center;
+            border-radius: 8px;
+            display: inline-flex;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            justify-content: center;
+            min-height: 40px;
+            padding: 8px 18px;
+            text-decoration: none;
+        }
+
+        .course-form-submit {
+            background-color: #111319;
+            border: 1px solid #111319;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .course-form-submit:hover {
+            background-color: #292c35;
+            color: #fff;
+        }
+
+        .course-form-action-link {
+            background-color: #fff;
+            border: 1px solid #dfe1e7;
+            color: #343741;
+        }
+
+        .course-form-action-link:hover {
+            background-color: #f5f6fa;
+            color: #20222a;
+        }
+
+        @media (max-width: 650px) {
+            .course-page {
+                padding: 16px 12px 24px;
+            }
+
+            .course-card {
+                padding: 22px 20px;
+            }
+
+            .course-form-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .course-title {
+                font-size: 25px;
+            }
+
+            .course-actions {
+                grid-column: 1;
+            }
+        }
+
+        @media (max-height: 850px) and (min-width: 651px) {
+            .course-page {
+                padding-top: 12px;
+                padding-bottom: 12px;
+            }
+
+            .course-card {
+                padding: 18px 28px;
+            }
+
+            .course-subtitle {
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+{% include 'header.html' %}
+
+<main class="course-page">
+    <section class="course-card">
+
+        <h1 class="course-title">
+            {% if form.id > 0 %}
+                Update Course
+            {% else %}
+                Add Course
+            {% endif %}
+        </h1>
+
+        <p class="course-subtitle">Enter course details in the form below.</p>
+
+        <form method="POST" class="course-form">
+            {% csrf_token %}
+
+            <input type="hidden" name="id" value="{{ form.id }}">
+
+            {% if form.message %}
+                {% if form.error %}
+                    <div class="course-message course-message-error" role="alert">
+                        <h3>{{ form.message }}</h3>
+                    </div>
+                {% else %}
+                    <div class="course-message course-message-success" role="alert">
+                        <h3>{{ form.message }}</h3>
+                    </div>
+                {% endif %}
+            {% endif %}
+
+            <div class="course-form-grid">
+                <div class="course-field">
+                    <label for="name">Name:</label>
+                    <input type="text"
+                           id="name"
+                           name="name"
+                           value="{{ form.name }}">
+                    <span class="course-field-error">{{ form.input_error.name }}</span>
+                </div>
+
+                <div class="course-field">
+                    <label for="description">Description:</label>
+                    <input type="text"
+                           id="description"
+                           name="description"
+                           value="{{ form.description }}">
+                    <span class="course-field-error">{{ form.input_error.description }}</span>
+                </div>
+
+                <div class="course-field">
+                    <label for="duration">Duration:</label>
+                    <input type="text"
+                           id="duration"
+                           name="duration"
+                           value="{{ form.duration }}">
+                    <span class="course-field-error">{{ form.input_error.duration }}</span>
+                </div>
+
+                <div class="course-actions">
+                    {% if form.id > 0 %}
+                        <input class="course-form-submit"
+                               type="submit"
+                               name="operation"
+                               value="update">
+                        <a class="course-form-action-link"
+                           href="/ors/CourseList/">list</a>
+                    {% else %}
+                        <input class="course-form-submit"
+                               type="submit"
+                               name="operation"
+                               value="save">
+                        <a class="course-form-action-link"
+                           href="/ors/Course/">reset</a>
+                    {% endif %}
+                </div>
+            </div>
+        </form>
+    </section>
+</main>
+{% include 'footer.html' %}
+</body>
+</html>
