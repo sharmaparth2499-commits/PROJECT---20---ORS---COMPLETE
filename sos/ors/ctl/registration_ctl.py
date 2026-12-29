@@ -30,14 +30,14 @@ class RegistrationCtl(BaseCtl):
             input_error['first_name'] = 'First Name is required'
             input_error['error'] = True
         elif not DataValidator.is_alphabet(request.POST.get("firstName", '')):
-            input_error['first_name'] = 'First Name should be alphabet'
+            input_error['first_name'] = 'First Name should be alphabet,No spaces allowed'
             input_error['error'] = True
 
         if DataValidator.is_null(request.POST.get('lastName', '')):
             input_error['last_name'] = 'Last Name is required'
             input_error['error'] = True
         elif not DataValidator.is_alphabet(request.POST.get("lastName", '')):
-            input_error['last_name'] = 'Last Name should be alphabet'
+            input_error['last_name'] = 'Last Name should be alphabet,No spaces allowed'
             input_error['error'] = True
 
         if DataValidator.is_null(request.POST.get('loginId', '')):

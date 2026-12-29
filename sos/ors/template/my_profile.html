@@ -236,15 +236,15 @@
             <input type="hidden" name="id" value="{{ form.id }}">
 
             {% if form.message %}
-                {% if form.error %}
-                    <div class="profile-message profile-message-error" role="alert">
-                        <h3>{{ form.message }}</h3>
-                    </div>
-                {% else %}
-                    <div class="profile-message profile-message-success" role="alert">
-                        <h3>{{ form.message }}</h3>
-                    </div>
-                {% endif %}
+            {% if form.error %}
+            <div class="profile-message profile-message-error" role="alert">
+                <h3>{{ form.message }}</h3>
+            </div>
+            {% else %}
+            <div class="profile-message profile-message-success" role="alert">
+                <h3>{{ form.message }}</h3>
+            </div>
+            {% endif %}
             {% endif %}
 
             <div class="profile-form-grid">
@@ -302,9 +302,24 @@
 
                 <div class="profile-field">
                     <label>Role:</label>
+                    {% if request.session.user.role_name == "Admin" %}
                     {{ preload_data.role_select|safe }}
+                    {% else %}
+                    {{ preload_data.role_select|safe }}
+                    <script>
+                        document.currentScript.previousElementSibling.disabled = true;
+                    </script>
+                    {% endif %}
                     <span class="profile-field-error">{{ form.input_error.role_id }}</span>
                 </div>
+
+                <style>
+                    .profile-field select:disabled {
+                        background-color: #f1f2f4;
+                        color: #6c757d;
+                        opacity: 1;
+                    }
+                </style>
 
                 <div class="profile-actions">
                     <input class="profile-submit"
