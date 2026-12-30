@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Title</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ"
+          crossorigin="anonymous">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f5f6fa;
+            color: #191a20;
+            font-family: "Inter", "Segoe UI", sans-serif;
+        }
+
+        .registration-page {
+            padding: 18px 16px 24px;
+        }
+
+        .registration-card {
+            background: #fff;
+            border: 1px solid #e7e8ed;
+            border-radius: 16px;
+            box-shadow: 0 16px 45px rgb(20 25 40 / 8%);
+            margin: 0 auto;
+            max-width: 960px;
+            padding: 24px 32px;
+        }
+
+        .registration-title {
+            color: #151720;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.6px;
+            margin: 0 0 5px;
+        }
+
+        .registration-subtitle {
+            color: #737783;
+            font-size: 13px;
+            margin: 0 0 14px;
+        }
+
+        .registration-message {
+            border: 1px solid;
+            border-radius: 9px;
+            font-size: 13px;
+            line-height: 1.4;
+            margin: 0 0 12px;
+            padding: 8px 12px;
+        }
+
+        .registration-message h3 {
+            font-size: 13px;
+            font-weight: 500;
+            line-height: 1.4;
+            margin: 0;
+        }
+
+        .registration-message-error {
+            background-color: #fff5f5;
+            border-color: #f1c2c2;
+            color: #c62828;
+        }
+
+        .registration-message-error h3 {
+            color: #c62828;
+        }
+
+        .registration-message-success {
+            background-color: #f1fbf4;
+            border-color: #b8e0c2;
+            color: #198754;
+        }
+
+        .registration-message-success h3 {
+            color: #198754;
+        }
+
+        .registration-form table {
+            border-collapse: separate;
+            border-spacing: 0;
+            display: block;
+            width: 100%;
+        }
+
+        .registration-form tbody {
+            display: block;
+        }
+
+        .registration-form tr {
+            display: contents;
+        }
+
+        .registration-form-grid {
+            display: grid;
+            gap: 7px 18px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .registration-field {
+            min-width: 0;
+        }
+
+        .registration-field label {
+            color: #252832;
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .registration-field input[type="text"],
+        .registration-field input[type="password"],
+        .registration-field input[type="date"],
+        .registration-field select {
+            background-color: #fff;
+            border: 1px solid #dfe1e7;
+            border-radius: 8px;
+            color: #252832;
+            font-family: inherit;
+            font-size: 13px;
+            height: 40px;
+            padding: 7px 11px;
+            width: 100%;
+        }
+
+        .registration-field input:focus,
+        .registration-field select:focus {
+            border-color: #8580d8;
+            box-shadow: 0 0 0 3px rgb(103 95 200 / 14%);
+            outline: 0;
+        }
+
+        .registration-field-error {
+            color: #dc3545;
+            display: block;
+            font-size: 11px;
+            line-height: 1.25;
+            margin-top: 3px;
+        }
+
+        .registration-actions {
+            grid-column: 1 / -1;
+            margin-top: 4px;
+        }
+
+        .registration-submit {
+            background-color: #111319;
+            border: 1px solid #111319;
+            border-radius: 8px;
+            color: #fff;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            height: 40px;
+            padding: 8px 18px;
+            width: 100%;
+        }
+
+        .registration-submit:hover {
+            background-color: #292c35;
+        }
+
+        .registration-login {
+            color: #737783;
+            font-size: 13px;
+            margin: 12px 0 0;
+            text-align: center;
+        }
+
+        .registration-login a {
+            color: #5148a8;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .registration-login a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 650px) {
+            .registration-page {
+                padding: 16px 12px 24px;
+            }
+
+            .registration-card {
+                padding: 22px 20px;
+            }
+
+            .registration-form-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .registration-title {
+                font-size: 25px;
+            }
+
+            .registration-actions {
+                grid-column: 1;
+            }
+        }
+
+        @media (max-height: 850px) and (min-width: 651px) {
+            .registration-page {
+                padding-top: 12px;
+                padding-bottom: 12px;
+            }
+
+            .registration-card {
+                padding: 18px 28px;
+            }
+
+            .registration-subtitle {
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+{% include 'header.html' %}
+
+<main class="registration-page">
+    <section class="registration-card">
+        <h1 class="registration-title">Create your account</h1>
+        <p class="registration-subtitle">Enter your details in the form below.</p>
+
+        <form method="POST" class="registration-form">
+            {% csrf_token %}
+
+            {% if form.message %}
+                {% if form.error %}
+                    <div class="registration-message registration-message-error" role="alert">
+                        <h3>{{ form.message }}</h3>
+                    </div>
+                {% else %}
+                    <div class="registration-message registration-message-success" role="alert">
+                        <h3>{{ form.message }}</h3>
+                    </div>
+                {% endif %}
+            {% endif %}
+
+            <div class="registration-form-grid">
+                <div class="registration-field">
+                    <label for="firstName">First Name:</label>
+                    <input type="text"
+                           id="firstName"
+                           name="firstName"
+                           value="{{ form.first_name }}">
+                    <span class="registration-field-error">{{ form.input_error.first_name }}</span>
+                </div>
+
+                <div class="registration-field">
+                    <label for="lastName">Last Name:</label>
+                    <input type="text"
+                           id="lastName"
+                           name="lastName"
+                           value="{{ form.last_name }}">
+                    <span class="registration-field-error">{{ form.input_error.last_name }}</span>
+                </div>
+
+                <div class="registration-field">
+                    <label for="loginId">Login ID:</label>
+                    <input type="text"
+                           id="loginId"
+                           name="loginId"
+                           value="{{ form.login_id }}">
+                    <span class="registration-field-error">{{ form.input_error.login_id }}</span>
+                </div>
+
+                <div class="registration-field">
+                    <label for="password">Password:</label>
+                    <input type="password"
+                           id="password"
+                           name="password"
+                           value="{{ form.password }}">
+                    <span class="registration-field-error">{{ form.input_error.password }}</span>
+                </div>
+
+                <div class="registration-field">
+                    <label for="dob">DOB:</label>
+                    <input type="date"
+                           id="dob"
+                           name="dob"
+                           value="{{ form.dob }}">
+                    <span class="registration-field-error">{{ form.input_error.dob }}</span>
+                </div>
+
+                <div class="registration-field">
+                    <label for="address">Address:</label>
+                    <input type="text"
+                           id="address"
+                           name="address"
+                           value="{{ form.address }}">
+                    <span class="registration-field-error">{{ form.input_error.address }}</span>
+                </div>
+
+                <div class="registration-field">
+                    <label>Gender:</label>
+                    {{ preload_data.gender_select|safe }}
+                    <span class="registration-field-error">{{ form.input_error.gender }}</span>
+                </div>
+
+                <div class="registration-actions">
+                    <input class="registration-submit"
+                           type="submit"
+                           value="signUp">
+                </div>
+            </div>
+        </form>
+
+        <p class="registration-login">
+            Already have an account? <a href="/ors/Login/">Log in</a>
+        </p>
+    </section>
+</main>
+{% include 'footer.html' %}
+</body>
+</html>

@@ -1,0 +1,37 @@
+services:
+  database:
+    image: mysql:8.0
+    container_name: sos_django_projects-db-1
+    environment:
+      MYSQL_DATABASE: sos_new
+      MYSQL_ROOT_PASSWORD: ROOT
+      MYSQL_ROOT_HOST: "%"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    restart: unless-stopped
+
+  web:
+    build: .
+    image: sos_django_projects-web:latest
+    container_name: sos_django_projects-web-1
+    ports:
+      - "8000:8000"
+    environment:
+      DB_HOST: database
+      DB_NAME: sos_new
+      DB_USER: root
+      DB_PASSWORD: ROOT
+      DB_PORT: "3306"
+    depends_on:
+      database:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  mysql_data:

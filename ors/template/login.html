@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Title</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ"
+          crossorigin="anonymous">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f5f6fa;
+            color: #191a20;
+            font-family: "Inter", "Segoe UI", sans-serif;
+        }
+
+        .login-page {
+            padding: 32px 16px 48px;
+        }
+
+        .login-card {
+            background: #fff;
+            border: 1px solid #e7e8ed;
+            border-radius: 16px;
+            box-shadow: 0 16px 45px rgb(20 25 40 / 8%);
+            margin: 0 auto;
+            max-width: 480px;
+            padding: 34px 38px;
+        }
+
+        .login-title {
+            color: #151720;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.6px;
+            margin: 0 0 8px;
+            text-align: center;
+        }
+
+        .login-subtitle {
+            color: #737783;
+            font-size: 13px;
+            margin: 0 0 22px;
+            text-align: center;
+        }
+
+        .login-message {
+            border: 1px solid;
+            border-radius: 9px;
+            font-size: 13px;
+            line-height: 1.4;
+            margin: 0 0 16px;
+            padding: 8px 12px;
+        }
+
+        .login-message h3 {
+            font-size: 13px;
+            font-weight: 500;
+            line-height: 1.4;
+            margin: 0;
+        }
+
+        .login-message-error {
+            background-color: #fff5f5;
+            border-color: #f1c2c2;
+            color: #c62828;
+        }
+
+        .login-message-error h3 {
+            color: #c62828;
+        }
+
+        .login-message-success {
+            background-color: #f1fbf4;
+            border-color: #b8e0c2;
+            color: #198754;
+        }
+
+        .login-message-success h3 {
+            color: #198754;
+        }
+
+        .login-form table {
+            border-collapse: separate;
+            border-spacing: 0 14px;
+            width: 100%;
+        }
+
+        .login-form tr,
+        .login-form th,
+        .login-form td {
+            display: block;
+            width: 100%;
+        }
+
+        .login-form th {
+            color: #252832;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 0 0 5px;
+            text-align: left;
+        }
+
+        .login-form td {
+            padding: 0;
+        }
+
+        .login-form input[type="text"],
+        .login-form input[type="password"] {
+            background-color: #fff;
+            border: 1px solid #dfe1e7;
+            border-radius: 8px;
+            color: #252832;
+            font-family: inherit;
+            font-size: 13px;
+            height: 42px;
+            padding: 8px 12px;
+            width: 100%;
+        }
+
+        .login-form input:focus {
+            border-color: #8580d8;
+            box-shadow: 0 0 0 3px rgb(103 95 200 / 14%);
+            outline: 0;
+        }
+
+        .login-form td[style*="position: fixed"] {
+            color: #dc3545;
+            font-size: 11px;
+            margin-top: 4px;
+            position: static !important;
+        }
+
+        .login-form td font[color="red"] {
+            color: #dc3545;
+        }
+
+        .login-submit {
+            background-color: #111319;
+            border: 1px solid #111319;
+            border-radius: 8px;
+            color: #fff;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            min-height: 42px;
+            padding: 9px 20px;
+            width: 100%;
+        }
+
+        .login-submit:hover {
+            background-color: #292c35;
+        }
+
+        .login-forgot {
+            color: #5148a8;
+            display: inline-block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: 4px;
+            text-decoration: none;
+        }
+
+        .login-forgot:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 575px) {
+            .login-page {
+                padding: 24px 12px 36px;
+            }
+
+            .login-card {
+                padding: 28px 22px;
+            }
+
+            .login-title {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+{% include 'header.html' %}
+
+<main class="login-page">
+    <section class="login-card">
+        <h1 class="login-title">Login</h1>
+        <p class="login-subtitle">Enter your login details to continue.</p>
+
+        <form method="POST" class="login-form">
+            {% csrf_token %}
+
+            {% if form.message %}
+                {% if form.error %}
+                    <div class="login-message login-message-error" role="alert">
+                        <h3>{{ form.message }}</h3>
+                    </div>
+                {% else %}
+                    <div class="login-message login-message-success" role="alert">
+                        <h3>{{ form.message }}</h3>
+                    </div>
+                {% endif %}
+            {% endif %}
+
+            <table>
+                <tr>
+                    <th><label for="loginId">Login ID:</label></th>
+                    <td>
+                        <input type="text"
+                               id="loginId"
+                               name="loginId"
+                               value="{{ form.login_id }}">
+                    </td>
+                    <td style="position: fixed;">
+                        <font color="red">{{ form.input_error.login_id }}</font>
+                    </td>
+                </tr>
+
+                <tr>
+                    <th><label for="password">Password:</label></th>
+                    <td>
+                        <input type="password"
+                               id="password"
+                               name="password"
+                               value="{{ form.password }}">
+                    </td>
+                    <td style="position: fixed;">
+                        <font color="red">{{ form.input_error.password }}</font>
+                    </td>
+                </tr>
+
+                <tr>
+                    <th></th>
+                    <td>
+                        <input class="login-submit"
+                               type="submit"
+                               value="signIn">
+                    </td>
+                </tr>
+
+                <tr>
+                    <th></th>
+                    <td>
+                        <a class="login-forgot"
+                           href="/ors/ForgotPassword/">Forgot Password...???</a>
+                    </td>
+                </tr>
+            </table>
+        </form>
+    </section>
+</main>
+{% include 'footer.html' %}
+</body>
+</html>
